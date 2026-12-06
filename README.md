@@ -295,3 +295,8 @@ custom_components/heatpump_forecast_optimizer/brand/logo@2x.png
 ## License
 
 MIT
+
+
+## Removing the integration
+
+In Settings → Devices & services, select Heat Pump Forecast Optimizer and delete the entry from its menu. Remove dependent automations or update their references before uninstalling the custom component in HACS. Restart Home Assistant after uninstalling.

@@ -172,6 +172,20 @@ def _build_schema(current: dict[str, Any]) -> vol.Schema:
     return vol.Schema(schema)
 
 
+def _source_error(hass, data, own_id=None):
+    """Prevent concurrent controllers from targeting the same actuator."""
+    targets = (CONF_HEATING_OFFSET_ENTITY, CONF_DHW_ENTITY)
+    if any(hass.states.get(data[key]) is None for key in (*targets, CONF_WEATHER_ENTITY)):
+        return "entity_not_found"
+    for entry in hass.config_entries.async_entries(DOMAIN):
+        if entry.entry_id == own_id:
+            continue
+        current = {**entry.data, **entry.options}
+        if any(current.get(key) == data[key] for key in targets):
+            return "already_configured"
+    return None
+
+
 class HeatPumpForecastOptimizerConfigFlow(
     config_entries.ConfigFlow,
     domain=DOMAIN,
@@ -183,6 +197,10 @@ class HeatPumpForecastOptimizerConfigFlow(
     async def async_step_user(self, user_input: dict[str, Any] | None = None):
         """Handle initial setup."""
         if user_input is not None:
+            if error := _source_error(self.hass, user_input):
+                return self.async_show_form(
+                    step_id="user", data_schema=_build_schema(user_input), errors={"base": error}
+                )
             return self.async_create_entry(
                 title=user_input.get(CONF_NAME, DEFAULTS[CONF_NAME]),
                 data=user_input,
@@ -215,6 +233,10 @@ class HeatPumpForecastOptionsFlow(config_entries.OptionsFlow):
     async def async_step_init(self, user_input: dict[str, Any] | None = None):
         """Edit all optimizer settings."""
         if user_input is not None:
+            if error := _source_error(self.hass, user_input, self._config_entry.entry_id):
+                return self.async_show_form(
+                    step_id="init", data_schema=_build_schema(user_input), errors={"base": error}
+                )
             return self.async_create_entry(title="", data=user_input)
 
         current = {**self._config_entry.data, **self._config_entry.options}

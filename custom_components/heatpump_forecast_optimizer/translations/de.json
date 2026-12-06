@@ -31,6 +31,10 @@
           "restore_on_disable": "Basiswerte beim Ausschalten wiederherstellen"
         }
       }
+    },
+    "error": {
+      "entity_not_found": "Wetter-, Heizungs- oder Warmwasserentität fehlt.",
+      "already_configured": "Eine andere Konfiguration verwendet bereits diese Heizung oder Warmwassersteuerung."
     }
   },
   "options": {
@@ -64,6 +68,10 @@
           "restore_on_disable": "Basiswerte beim Ausschalten wiederherstellen"
         }
       }
+    },
+    "error": {
+      "entity_not_found": "Wetter-, Heizungs- oder Warmwasserentität fehlt.",
+      "already_configured": "Eine andere Konfiguration verwendet bereits diese Heizung oder Warmwassersteuerung."
     }
   }
 }

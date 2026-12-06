@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime, time, timedelta
 import logging
+import math
 from statistics import mean
 from typing import Any
 
@@ -133,7 +134,8 @@ class HeatPumpForecastCoordinator(DataUpdateCoordinator[OptimizerData]):
     @staticmethod
     def _as_float(value: Any) -> float | None:
         try:
-            return float(value)
+            number = float(value)
+            return number if math.isfinite(number) else None
         except (TypeError, ValueError):
             return None
 

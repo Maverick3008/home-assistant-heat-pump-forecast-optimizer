@@ -31,6 +31,10 @@
           "restore_on_disable": "Restore baseline targets when disabled"
         }
       }
+    },
+    "error": {
+      "entity_not_found": "Weather, climate or water heater entity not found.",
+      "already_configured": "Another entry already controls this climate or water heater entity."
     }
   },
   "options": {
@@ -64,6 +68,10 @@
           "restore_on_disable": "Restore baseline targets when disabled"
         }
       }
+    },
+    "error": {
+      "entity_not_found": "Weather, climate or water heater entity not found.",
+      "already_configured": "Another entry already controls this climate or water heater entity."
     }
   }
 }

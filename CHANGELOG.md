@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- Reject non-finite readings, missing sources and overlapping control targets during setup and options changes. Existing entries retain their IDs.
+
 All notable changes to this project are documented here.
 
 ## [0.2.1] - 2026-10-19
